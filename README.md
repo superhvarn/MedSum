@@ -1,12 +1,98 @@
-## 目录
-- [1. 什么是NLP](#1-什么是nlp)
-- [2. NLP主要研究方向](#2-nlp主要研究方向)
-- [3. NLP的发展](#3-nlp的发展)
-- [4. NLP任务的一般步骤](#4-nlp任务的一般步骤)
-- [5. 我的NLP启蒙读本](#5-我的nlp启蒙读本)
-- [6. NLP、CV，选哪个？](#6-nlpcv选哪个)
+# Medical Discharge Summary Generation with Transformers
 
-## 1. 什么是NLP
+## Overview
+Automated generation of hospital discharge summaries from clinical notes using T5 and BART transformer models, trained on the MIMIC-IV-BHC dataset.
+
+## Team Project
+This was completed as a group project for CS 4120 at Cornell University, Fall 2025.
+
+### Contributors
+- **Harish Varadarajan** - Data preprocessing pipeline, tokenization, ethical considerations analysis
+- **Maya Sachidanand** - T5 model training and hyperparameter tuning, T5 evaluation framework
+- **Ayush Sinha** - BART model implementation and training, BART evaluation
+
+*Note: This repository reflects the work of the above contributors who developed the codebase.*
+
+## Results
+- **T5-small:** ROUGE-1: 37.10, ROUGE-2: 13.21, ROUGE-L: 22.29
+- **BART-base:** [Results from BART evaluation]
+
+## Dataset
+MIMIC-IV-BHC (Brief Hospital Course) - Labeled clinical notes for hospital course summarization
+- Publicly available through PhysioNet with credentialing
+- 10% sample used (~26,795 examples)
+- Train/Val/Test split: 81%/9%/10%
+
+## Models
+- **T5-small** (60M parameters) - Text-to-text transformer
+- **BART-base** (140M parameters) - Denoising autoencoder transformer
+
+## Repository Structure
+```
+├── nlpProject.ipynb          # Data preprocessing and dataset creation
+├── t5_tokenization.py        # T5 tokenization pipeline
+├── train_t5.py               # T5 training script
+├── t5_evaluation.py          # T5 ROUGE evaluation
+├── bart_training.ipynb       # BART training notebook
+├── bhc_cleaned_dataset/      # Processed HuggingFace dataset
+├── t5_tokenized/             # T5 tokenized data
+└── t5_checkpoints/           # Model checkpoints
+```
+
+## Key Features
+- Text cleaning: Removes PHI markers, normalizes whitespace
+- Quality filtering: Excludes short notes (<1300 chars) and summaries (<300 chars)
+- Tokenization: Max input 1024 tokens (T5/BART), max target 256 (T5) / 512 (BART)
+- Training: AdamW optimizer, learning rate 2e-5 (BART) / 3e-5 (T5)
+- Evaluation: ROUGE-1, ROUGE-2, ROUGE-L metrics
+
+## Usage
+
+### Data Preprocessing
+```python
+python nlpProject.ipynb  # Run notebook to generate bhc_cleaned_dataset/
+```
+
+### T5 Training
+```bash
+python t5_tokenization.py  # Tokenize dataset
+python train_t5.py         # Train T5 model
+python t5_evaluation.py    # Evaluate on test set
+```
+
+### BART Training
+```python
+# Open and run bart_training.ipynb
+```
+
+## Requirements
+- Python 3.12+
+- PyTorch 2.2+
+- Transformers 4.57+
+- Datasets 4.4+
+- pandas, numpy, scikit-learn
+
+## Ethical Considerations
+This project includes analysis of:
+- Patient safety risks (hallucinations, omissions)
+- Bias and health equity concerns
+- Privacy and HIPAA compliance
+- Clinical validation requirements
+- Physician autonomy protections
+
+**Note:** This is a research prototype. Not intended for clinical deployment without extensive validation.
+
+## License
+Educational use only. MIMIC-IV data usage subject to PhysioNet Data Use Agreement.
+
+## Acknowledgments
+- MIMIC-IV-BHC dataset creators
+- HuggingFace Transformers library
+- Course staff and advisors
+
+---
+
+## 目录
 
 自然语言处理 (Natural Language Processing) 是人工智能（AI）的一个子[领域](https://baike.baidu.com/item/领域/4662537)。**自然语言处理是研究在人与人交互中以及在人与计算机交互中的语言问题的一门学科。**为了建设和完善语言模型，自然语言处理建立计算框架，提出相应的方法来不断的完善设计各种实用系统，并探讨这些实用系统的评测方法。
 
